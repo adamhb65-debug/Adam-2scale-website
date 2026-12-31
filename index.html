@@ -173,7 +173,7 @@ footer a:hover{color:var(--ice);text-decoration:underline;text-underline-offset:
 /* Menu and form */
 dialog{width:min(480px,100% - 32px);max-height:calc(100dvh - 32px);padding:34px;border:1px solid #343434;border-radius:26px;background:#070707;color:#fff;overflow:auto}
 dialog::backdrop{background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-dialog h2{margin:0 44px 10px 0;font-size:25px}
+dialog h2{margin:0 44px 10px 0;font-size:25px;text-wrap:balance}
 .x{position:absolute;top:22px;right:22px;width:44px;height:44px;border:1px solid #343434;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer}
 .x:hover{border-color:var(--ice);color:var(--ice)}.x:active{background:#1D1D1D}
 #menu{width:340px;margin:90px var(--edge) auto auto;max-height:calc(100dvh - 106px);padding:26px 30px 30px}
@@ -188,8 +188,10 @@ input::placeholder{color:#8F8F8F}
 input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-visible{outline-offset:0}
 .status{display:grid;gap:12px;overflow-wrap:anywhere}.status:empty{display:none}
 .fine{font-size:14px;color:#A8A8A8}
+#guide-done:not([hidden]){display:grid;gap:16px;margin-top:20px}#guide-done p{margin-top:12px}
+.quiet{border-color:#4A4A4A;background:none;box-shadow:none}.quiet:hover{border-color:var(--ice);background:#111}.quiet:active{background:#1D1D1D}
 
-/* Free audit card: the button's click area covers the whole card */
+/* Free guide card: the button's click area covers the whole card */
 .join{position:relative}
 .join .btn{margin:22px 20px 0}
 .join .btn:after{content:"";position:absolute;inset:0}
@@ -300,7 +302,7 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
 
 <header><div class="wrap bar">
   <a class="mark" href="#top" aria-label="Adam 2scale, back to top"><svg width="128" height="67" aria-hidden="true"><use href="#logo"/></svg></a>
-  <div class="acts"><button class="btn" data-open="audit"><span>Free <i>flow </i>audit</span></button><button class="burger" data-open="menu" aria-label="Open menu"><i></i><i></i><i></i></button></div>
+  <div class="acts"><button class="btn" data-open="guide"><span>Free <i>email </i>guide</span></button><button class="burger" data-open="menu" aria-label="Open menu"><i></i><i></i><i></i></button></div>
 </div></header>
 
 <main>
@@ -310,7 +312,7 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
     <p class="kick"><span class="grad">Creative strategist &amp; digital marketer</span></p>
     <h1><span class="grad">Adam 2scale</span></h1>
     <p class="lead">You paid to get that customer. Your emails let them leave…<br>I find where you lose them, then use email and SMS to bring them back.</p>
-    <button class="btn" data-open="audit">Get my free flow audit</button>
+    <button class="btn" data-open="guide">Get the free guide</button>
   </div>
   <span class="mouse" aria-hidden="true"></span>
 </section>
@@ -319,7 +321,7 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
   <p>They sign up, they buy… and then <em>you go quiet</em>.</p>
   <p>They don’t dislike you. They just forgot you, so they buy from whoever emailed last. And you pay for <em>the same customer twice</em>.</p>
   <p>For one client, email strategy alone brought in <em>$80,000 in 64 days</em>. I can’t promise you that number. Be careful with anyone who does. But I can show you <em>where you’re losing people</em>.</p>
-  <button class="btn" data-open="audit">Get my free flow audit</button>
+  <button class="btn" data-open="guide">Get the free guide</button>
 </section>
 
 <section class="wrap story" id="story" aria-label="What happens after they buy">
@@ -371,21 +373,21 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
       <p>“What can everyone do to be healthy?” Wrong question. The real one is: “How do I give my unique biology what it needs to thrive?” This email teaches first. The selling can wait.</p>
     </article>
 
-    <!-- Not a project: the whole card opens the audit form, which is also the email list sign-up -->
+    <!-- Not a project: the whole card opens the free guide form, which is also the email list sign-up -->
     <article class="job join">
       <div class="shot">
         <svg viewBox="0 0 700 394" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="700" height="394" fill="url(#g3)"/>
           <g filter="url(#sh)"><path d="M190 190 350 92l160 98v240H190Z" fill="#003A40"/>
             <rect x="222" y="34" width="256" height="300" rx="10" fill="#fff"/>
-            <g font-family="Archivo,sans-serif" fill="#0B2226"><text x="246" y="76" font-size="23" font-weight="800">Your flow audit</text><g font-size="15" font-weight="500"><text x="280" y="112">Welcome emails</text><text x="280" y="143">Cart emails</text><text x="280" y="174">After they buy</text><text x="280" y="205">What to fix first</text></g></g>
+            <g font-family="Archivo,sans-serif" fill="#0B2226"><text x="246" y="76" font-size="23" font-weight="800">20-point check</text><g font-size="15" font-weight="500"><text x="280" y="112">Welcome emails</text><text x="280" y="143">Cart emails</text><text x="280" y="174">After they buy</text><text x="280" y="205">What to fix first</text></g></g>
             <g fill="none" stroke="#00838D" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m249 107 6 6 11-13M249 138l6 6 11-13M249 169l6 6 11-13M249 200l6 6 11-13"/></g>
             <path d="m190 190 160 116 160-116v240H190Z" fill="#006D75"/></g>
         </svg>
-        <div><h3>Your emails could be next</h3><p>Free flow audit</p></div>
+        <div><h3>It’s not the subject line</h3><p>Free guide and 20-point check</p></div>
       </div>
       <ul class="tags"><li>Free</li><li>Email list</li></ul>
-      <p>Send me your website and I’ll tell you what I’d fix first. Keep the findings, even if you never hire me. You’ll join my email list too, and you can leave any time.</p>
-      <button class="btn" data-open="audit">Get my free flow audit</button>
+      <p>Sales dip, so you rewrite the subject lines… and nothing changes. Score your emails on 20 questions, see what to fix first, and take three emails you can fill in. You’ll join my email list too, and you can leave any time.</p>
+      <button class="btn" data-open="guide">Get the free guide</button>
     </article>
 
     <article class="job">
@@ -416,7 +418,7 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
       <li><svg class="logo" aria-hidden="true"><use href="#b-ai"/></svg><div><h3>AI, with my own hand</h3><p>AI helps me research faster and test more angles. The strategy and the final words are mine.</p></div></li>
     </ul>
     <svg viewBox="0 0 100 500" preserveAspectRatio="none" aria-hidden="true"><path d="M8 45C70 45 40 250 100 250"/><path d="M8 147C60 147 45 250 100 250"/><path d="M8 250H100"/><path d="M8 353C60 353 45 250 100 250"/><path d="M8 455C70 455 40 250 100 250"/></svg>
-    <div class="hub"><svg width="46" height="40" aria-hidden="true"><use href="#mark"/></svg><h3>Email and SMS</h3><p>All of it ends up here. More revenue from the people you already paid to reach, without paying for them again.</p><h4>Email tools I work in</h4><ul class="tools"><li><svg class="logo" aria-hidden="true"><use href="#b-klaviyo"/></svg>Klaviyo</li><li><svg class="logo" aria-hidden="true"><use href="#b-mailchimp"/></svg>Mailchimp</li><li><svg class="logo" aria-hidden="true"><use href="#b-kit"/></svg><span>Kit <small>(ConvertKit)</small></span></li><li><svg class="logo" aria-hidden="true"><use href="#b-omnisend"/></svg>Omnisend</li><li><svg class="logo" aria-hidden="true"><use href="#b-activecampaign"/></svg><span>Active<wbr>Campaign</span></li><li><svg class="logo" aria-hidden="true"><use href="#b-hubspot"/></svg>HubSpot</li></ul><button class="btn" data-open="audit">Get my free flow audit</button></div>
+    <div class="hub"><svg width="46" height="40" aria-hidden="true"><use href="#mark"/></svg><h3>Email and SMS</h3><p>All of it ends up here. More revenue from the people you already paid to reach, without paying for them again.</p><h4>Email tools I work in</h4><ul class="tools"><li><svg class="logo" aria-hidden="true"><use href="#b-klaviyo"/></svg>Klaviyo</li><li><svg class="logo" aria-hidden="true"><use href="#b-mailchimp"/></svg>Mailchimp</li><li><svg class="logo" aria-hidden="true"><use href="#b-kit"/></svg><span>Kit <small>(ConvertKit)</small></span></li><li><svg class="logo" aria-hidden="true"><use href="#b-omnisend"/></svg>Omnisend</li><li><svg class="logo" aria-hidden="true"><use href="#b-activecampaign"/></svg><span>Active<wbr>Campaign</span></li><li><svg class="logo" aria-hidden="true"><use href="#b-hubspot"/></svg>HubSpot</li></ul><button class="btn" data-open="guide">Get the free guide</button></div>
   </div>
   <div class="origin"><strong><span class="grad">40K+</span></strong><div><h3>I learned this on my own game</h3><p>Before email, I built games in Unity 3D. Mine passed 40,000 downloads from organic traffic alone… no ads, just SEO and App Store optimization. Then I moved to marketing, because that’s the part I love.</p><p>Getting found is half of it. The other half is the words that make a real person take action. I do both.</p></div></div>
 </section>
@@ -465,8 +467,8 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
 <section class="wrap end" id="contact">
   <canvas data-glass="end" aria-hidden="true"></canvas>
   <h2><span class="grad">Find out where they’re leaving</span></h2>
-  <p>Send me your website. I’ll go through your emails the way a customer would and tell you what I’d fix first.</p>
-  <button class="btn" data-open="audit">Get my free flow audit</button>
+  <p>Go through your own emails the way a customer would, score them, and see what to fix first.</p>
+  <button class="btn" data-open="guide">Get the free guide</button>
 </section>
 </main>
 
@@ -478,7 +480,18 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
 <button class="top" aria-label="Back to top"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 6-6 6 6"/></svg></button>
 
 <dialog id="menu" aria-label="Menu"><button class="x" aria-label="Close menu"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
-  <nav><a href="#top">Home</a><a href="#work">Work</a><a href="#skills">What I bring</a><a href="#services">What I build</a><a href="#call">Book a call</a><a href="#contact">Contact</a></nav><button class="btn" data-open="audit">Get my free flow audit</button><div class="social"><a href="mailto:adamhb65@gmail.com" data-open="message" aria-haspopup="dialog" aria-label="Email me"><svg width="22" height="22" aria-hidden="true"><use href="#i-mail"/></svg></a><a href="https://www.linkedin.com/in/adam-e-485280320" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="22" height="22" aria-hidden="true"><use href="#i-in"/></svg></a><a href="https://www.instagram.com/adam_kalashnikovv" target="_blank" rel="noopener" aria-label="Instagram"><svg width="22" height="22" aria-hidden="true"><use href="#i-ig"/></svg></a></div></dialog>
+  <nav><a href="#top">Home</a><a href="#work">Work</a><a href="#skills">What I bring</a><a href="#services">What I build</a><a href="#call">Book a call</a><a href="#contact">Contact</a></nav><button class="btn" data-open="guide">Get the free guide</button><div class="social"><a href="mailto:adamhb65@gmail.com" data-open="message" aria-haspopup="dialog" aria-label="Email me"><svg width="22" height="22" aria-hidden="true"><use href="#i-mail"/></svg></a><a href="https://www.linkedin.com/in/adam-e-485280320" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="22" height="22" aria-hidden="true"><use href="#i-in"/></svg></a><a href="https://www.instagram.com/adam_kalashnikovv" target="_blank" rel="noopener" aria-label="Instagram"><svg width="22" height="22" aria-hidden="true"><use href="#i-ig"/></svg></a></div></dialog>
+
+<dialog id="guide" aria-labelledby="guide-title"><button class="x" aria-label="Close form"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+  <h2 id="guide-title">It’s not the subject line</h2><p>A free guide with a 20-point check. Find out what’s really wrong with your emails, and what to fix first.</p>
+  <form id="guide-form">
+    <label>First name<input name="name" autocomplete="given-name" required></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+    <button class="btn">Get the free guide</button>
+    <p class="fine">You’ll also join my email list. Unsubscribe any time.</p>
+    <div class="status" role="status"></div>
+  </form>
+  <div id="guide-done" hidden><a class="btn" href="guide/its-not-the-subject-line.pdf" download>Download the guide</a><p>Want me to look at your emails with you? That’s free too.</p><button class="btn quiet" id="guide-audit">Get my free flow audit</button></div></dialog>
 
 <dialog id="audit" aria-labelledby="audit-title"><button class="x" aria-label="Close form"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
   <h2 id="audit-title">Tell me where to look</h2><p>I sign up, go through your emails the way a customer would and tell you what I’d fix first. I reply myself.</p>
@@ -505,7 +518,7 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
 <script>
 {
   const EMAIL = 'adamhb65@gmail.com';
-  // Formspree sends all three forms to your inbox (adamhb65@gmail.com).
+  // Formspree sends all four forms to your inbox (adamhb65@gmail.com).
   // While this is empty, the buttons open the visitor's email app with the request already written.
   const ENDPOINT = 'https://formspree.io/f/xbgybpjk';
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -523,7 +536,7 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
 
   for (const b of document.querySelectorAll('[data-open]')) b.onclick = e => { e.preventDefault(); b.closest('dialog')?.close(); document.getElementById(b.dataset.open).showModal(); home(); };
   for (const d of document.querySelectorAll('dialog')) {
-    d.onclick = e => { if (e.target === d || e.target.closest('.x,a')) d.close(); };
+    d.onclick = e => { if (e.target === d || e.target.closest('.x,a:not([download])')) d.close(); };
     d.onclose = home;
   }
   const scrolled = () => document.documentElement.classList.toggle('scrolled', scrollY > innerHeight * .6);
@@ -589,7 +602,7 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
   }
 
   const line = text => Object.assign(document.createElement('p'), {textContent: text});
-  // Shared by all three forms. "type" tells your form service which list or inbox a request belongs to.
+  // Shared by all four forms. "type" tells your form service which list or inbox a request belongs to.
   async function send(form, data, subject, body, thanks) {
     const status = form.querySelector('.status');
     if (ENDPOINT) {
@@ -612,6 +625,19 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
     status.replaceChildren(line(`One last step: press send in your email app. If it didn\u2019t open, copy the message and send it to ${EMAIL}.`), copy);
     location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
+
+  // The free guide. The download shows straight away, even if the request itself fails to send.
+  const guide = document.getElementById('guide-form');
+  guide.onsubmit = async e => {
+    e.preventDefault();
+    const d = {type: 'free-guide', join_list: true, ...Object.fromEntries(new FormData(guide))};
+    await send(guide, d, `Free guide: ${d.name}`, `Hey Adam,\n\nPlease send me the free guide, and add me to your email list.\n\nName: ${d.name}\nReply to: ${d.email}`,
+      'Here it is. Start with the test on page 5.');
+    document.getElementById('guide-done').hidden = false;
+    // Already filled in if they ask for the audit next
+    for (const k of ['name', 'email']) audit.elements[k].value = d[k];
+  };
+  document.getElementById('guide-audit').onclick = () => { guide.closest('dialog').close(); audit.closest('dialog').showModal(); home(); };
 
   const audit = document.getElementById('form');
   audit.onsubmit = e => {
