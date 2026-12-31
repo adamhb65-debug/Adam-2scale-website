@@ -180,16 +180,15 @@ dialog h2{margin:0 44px 10px 0;font-size:25px;text-wrap:balance}
 #menu .btn{width:100%;margin-top:16px}
 #menu a{display:block;padding:9px 0;font-size:22px;font-weight:500;font-stretch:125%;text-decoration:none}
 #menu a:hover{color:var(--ice)}#menu a:active{color:var(--cyan)}
-form{display:grid;gap:16px;margin-top:22px}
+form:not([hidden]){display:grid;gap:16px;margin-top:22px}
 label{display:grid;gap:6px;font-weight:500}
 input,textarea{width:100%;min-height:48px;padding:10px 16px;border:1px solid #4A4A4A;border-radius:12px;background:#111;color:#fff;font:inherit}
 textarea{display:block;min-height:120px;resize:vertical}
-input::placeholder{color:#8F8F8F}
+input::placeholder,textarea::placeholder{color:#8F8F8F}
 input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-visible{outline-offset:0}
 .status{display:grid;gap:12px;overflow-wrap:anywhere}.status:empty{display:none}
 .fine{font-size:14px;color:#A8A8A8}
-#guide-done:not([hidden]){display:grid;gap:16px;margin-top:20px}#guide-done p{margin-top:12px}
-.quiet{border-color:#4A4A4A;background:none;box-shadow:none}.quiet:hover{border-color:var(--ice);background:#111}.quiet:active{background:#1D1D1D}
+#guide-done:not([hidden]){display:grid;gap:16px;margin-top:20px}
 
 /* Free guide card: the button's click area covers the whole card */
 .join{position:relative}
@@ -453,9 +452,11 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
       <div class="times" id="times"></div>
       <form id="call-form" hidden>
         <p id="picked"></p>
-        <label>First name<input name="name" autocomplete="given-name" required></label>
-        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
-        <label>Store or website<input name="website" inputmode="url" autocomplete="url" placeholder="yourstore.com" required></label>
+        <label>First name<input name="name" autocomplete="given-name" pattern=".*\S.*" title="Enter your name" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" pattern=".+@.+\..+" title="Enter a full email address, like you@example.com" required></label>
+        <label>Phone number<input name="phone" type="tel" autocomplete="tel" pattern="[\d\s\(\)+.\-]{7,25}" title="Enter a phone number, like +1 555 123 4567" required></label>
+        <label>Store or website (optional)<input name="website" inputmode="url" autocomplete="url" placeholder="yourstore.com"></label>
+        <label>Your message<textarea name="message" rows="4" maxlength="1500" placeholder="What do you need help with?" required></textarea></label>
         <button class="btn">Request this time</button>
         <p class="fine">I’ll email you myself to confirm the time and send you the link.</p>
         <div class="status" role="status"></div>
@@ -485,24 +486,14 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
 <dialog id="guide" aria-labelledby="guide-title"><button class="x" aria-label="Close form"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
   <h2 id="guide-title">It’s not the subject line</h2><p>A free guide with a 20-point check. Find out what’s really wrong with your emails, and what to fix first.</p>
   <form id="guide-form">
-    <label>First name<input name="name" autocomplete="given-name" required></label>
-    <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+    <label>First name<input name="name" autocomplete="given-name" pattern=".*\S.*" title="Enter your name" required></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" pattern=".+@.+\..+" title="Enter a full email address, like you@example.com" required></label>
+    <label>Phone number (optional)<input name="phone" type="tel" autocomplete="tel" pattern="[\d\s\(\)+.\-]{7,25}" title="Enter a phone number, like +1 555 123 4567"></label>
     <button class="btn">Get the free guide</button>
     <p class="fine">You’ll also join my email list. Unsubscribe any time.</p>
     <div class="status" role="status"></div>
   </form>
-  <div id="guide-done" hidden><a class="btn" href="guide/its-not-the-subject-line.pdf" download>Download the guide</a><p>Want me to look at your emails with you? That’s free too.</p><button class="btn quiet" id="guide-audit">Get my free flow audit</button></div></dialog>
-
-<dialog id="audit" aria-labelledby="audit-title"><button class="x" aria-label="Close form"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
-  <h2 id="audit-title">Tell me where to look</h2><p>I sign up, go through your emails the way a customer would and tell you what I’d fix first. I reply myself.</p>
-  <form id="form">
-    <label>First name<input name="name" autocomplete="given-name" required></label>
-    <label>Your email<input name="email" type="email" autocomplete="email" required></label>
-    <label>Store or website<input name="website" inputmode="url" autocomplete="url" placeholder="yourstore.com" required></label>
-    <button class="btn">Get my free flow audit</button>
-    <p class="fine">You’ll also join my email list. Unsubscribe any time.</p>
-    <div class="status" role="status"></div>
-  </form></dialog>
+  <div id="guide-done" role="status" hidden></div></dialog>
 
 <dialog id="message" aria-labelledby="message-title"><button class="x" aria-label="Close form"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
   <h2 id="message-title">Send me a message</h2><p>Ask about my services, or tell me what you need help with. I reply myself.</p>
@@ -518,7 +509,7 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
 <script>
 {
   const EMAIL = 'adamhb65@gmail.com';
-  // Formspree sends all four forms to your inbox (adamhb65@gmail.com).
+  // Formspree sends all three forms to your inbox (adamhb65@gmail.com).
   // While this is empty, the buttons open the visitor's email app with the request already written.
   const ENDPOINT = 'https://formspree.io/f/xbgybpjk';
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -602,7 +593,7 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
   }
 
   const line = text => Object.assign(document.createElement('p'), {textContent: text});
-  // Shared by all four forms. "type" tells your form service which list or inbox a request belongs to.
+  // Shared by all three forms. Returns true only when the request was received. "type" tells your form service which list or inbox a request belongs to.
   async function send(form, data, subject, body, thanks) {
     const status = form.querySelector('.status');
     if (ENDPOINT) {
@@ -613,6 +604,8 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
         if (!r.ok) throw new Error(r.status);
         form.reset();
         status.replaceChildren(line(thanks));
+        button.disabled = false;
+        return true;
       } catch { status.replaceChildren(line(`That didn\u2019t go through. Write to me at ${EMAIL} instead.`)); }
       button.disabled = false;
       return;
@@ -626,25 +619,17 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
     location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
-  // The free guide. The download shows straight away, even if the request itself fails to send.
+  // The free guide. The download button only exists once the visitor's details have been received.
   const guide = document.getElementById('guide-form');
   guide.onsubmit = async e => {
     e.preventDefault();
     const d = {type: 'free-guide', join_list: true, ...Object.fromEntries(new FormData(guide))};
-    await send(guide, d, `Free guide: ${d.name}`, `Hey Adam,\n\nPlease send me the free guide, and add me to your email list.\n\nName: ${d.name}\nReply to: ${d.email}`,
-      'Here it is. Start with the test on page 5.');
-    document.getElementById('guide-done').hidden = false;
-    // Already filled in if they ask for the audit next
-    for (const k of ['name', 'email']) audit.elements[k].value = d[k];
-  };
-  document.getElementById('guide-audit').onclick = () => { guide.closest('dialog').close(); audit.closest('dialog').showModal(); home(); };
-
-  const audit = document.getElementById('form');
-  audit.onsubmit = e => {
-    e.preventDefault();
-    const d = {type: 'free-audit', join_list: true, ...Object.fromEntries(new FormData(audit))};
-    send(audit, d, `Free flow audit: ${d.website}`, `Hey Adam,\n\nPlease take a look at my emails, and add me to your email list.\n\nName: ${d.name}\nWebsite: ${d.website}\nReply to: ${d.email}`,
-      'You\u2019re in. I\u2019ll go through your emails and write back myself.');
+    const received = await send(guide, d, `Free guide: ${d.name}`, `Hey Adam,\n\nPlease send me the free guide, and add me to your email list.\n\nName: ${d.name}\nReply to: ${d.email}${d.phone ? `\nPhone: ${d.phone}` : ''}`, '');
+    if (!received) return;
+    const done = document.getElementById('guide-done');
+    guide.hidden = true;
+    done.hidden = false;
+    done.replaceChildren(line('Here it is. Start with the test on page 5.'), Object.assign(document.createElement('a'), {className: 'btn', href: 'guide/its-not-the-subject-line.pdf', download: '', textContent: 'Download the guide'}));
   };
 
   const message = document.getElementById('message-form');
@@ -730,7 +715,7 @@ input:hover,textarea:hover{border-color:#777}input:focus-visible,textarea:focus-
       const when = `${long(slot)}, ${slot.getFullYear()} at ${time(slot)} (${zone})`;
       const yours = slot.toLocaleString('en', {timeZone: HOURS.zone, dateStyle: 'full', timeStyle: 'short'});
       const d = {type: 'sales-call', start: slot.toISOString(), when, adam_time: yours, ...Object.fromEntries(new FormData(form))};
-      send(form, d, `Sales call: ${d.website}`, `Hey Adam,\n\nI\u2019d like to book a sales call.\n\nWhen: ${when}\nYour time: ${yours}\n\nName: ${d.name}\nWebsite: ${d.website}\nReply to: ${d.email}`,
+      send(form, d, `Sales call: ${d.name}`, `Hey Adam,\n\nI\u2019d like to book a sales call.\n\nWhen: ${when}\nYour time: ${yours}\n\n${d.message}\n\nName: ${d.name}\nPhone: ${d.phone}${d.website ? `\nWebsite: ${d.website}` : ''}\nReply to: ${d.email}`,
         'Got it. I\u2019ll email you to confirm the time.');
     };
   }
