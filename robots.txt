@@ -1,0 +1,5 @@
+# Everyone is welcome, including the crawlers behind Google, Bing, ChatGPT, Claude and Perplexity.
+User-agent: *
+Allow: /
+
+Sitemap: https://adam-2scale-website.vercel.app/sitemap.xml
