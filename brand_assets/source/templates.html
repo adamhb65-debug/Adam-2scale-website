@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Adam 2scale image templates</title>
+<!-- Open with ?a=linkedin, ?a=email, ?a=profile or ?a=share at the size written beside each rule, then take a screenshot. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:#fff;font:400 24px/1.4 Archivo,sans-serif;font-stretch:112%;-webkit-font-smoothing:antialiased;overflow:hidden}
+section{display:none;position:relative;width:100vw;height:100vh;overflow:hidden;background:#000}
+section.on{display:block}
+.bg{position:absolute;background:url(../glass-background.png) no-repeat}
+h1{font-weight:500;font-stretch:125%;line-height:1.14;letter-spacing:-.01em}
+.g{background:linear-gradient(90deg,#fff 15%,#A5F6FF 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t{position:absolute}
+p{color:#D6D6D6}
+/* 1584 x 396. The profile photo covers the bottom left, so the words sit in the middle. */
+#linkedin .bg{inset:0;background-size:1584px auto;background-position:0 0}
+#linkedin .t{left:470px;top:106px;width:800px}#linkedin h1{font-size:46px;white-space:nowrap}#linkedin p{margin-top:20px;font-size:25px}
+/* 1200 x 300 */
+#email .bg{inset:0;background-size:1200px auto;background-position:0 0}
+#email .t{left:64px;top:84px}#email img{width:560px;display:block}#email p{margin-top:28px;font-size:26px}
+/* 800 x 800 */
+#profile{background:radial-gradient(circle at 72% 22%,#00545B,#021012 62%,#000)}
+#profile img{position:absolute;left:190px;top:216px;width:420px}
+/* 1200 x 630 */
+#share .bg{inset:0;background-size:1700px auto;background-position:100% 0}
+#share .t{left:72px;top:64px;width:860px}#share img{width:330px;display:block;margin-bottom:170px}#share h1{font-size:50px;white-space:nowrap}#share p{margin-top:28px;font-size:28px}
+</style></head><body>
+<section id="linkedin"><div class="bg"></div><div class="t"><h1><span class="g">You already paid for them.<br>Now make them come back.</span></h1><p>Creative strategist and digital marketer.<br>Email and SMS are my specialty.</p></div></section>
+<section id="email"><div class="bg"></div><div class="t"><img src="../logo-full-white-ice.svg" alt="Adam 2scale"><p>Copy that feels human. Data that proves it works.</p></div></section>
+<section id="profile"><img src="../logo-mark-white-ice.svg" alt="Adam 2scale"></section>
+<section id="share"><div class="bg"></div><div class="t"><img src="../logo-full-white-ice.svg" alt="Adam 2scale"><h1><span class="g">You already paid for them.<br>Now make them come back.</span></h1><p>Creative strategist for email and SMS</p></div></section>
+<script>(document.getElementById(new URLSearchParams(location.search).get('a')) || document.getElementById('linkedin')).classList.add('on')</script>
+</body></html>

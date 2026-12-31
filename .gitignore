@@ -1,0 +1,19 @@
+# Working files that are not part of the live site
+temporary screenshots/
+old-site/
+archive.aerukart.com_.png
+CLAUDE web design .md
+screenshot.ps1
+serve.ps1
+
+# Secrets and local settings
+.env
+.env.*
+credentials.json
+token.json
+.claude/
+
+# System files
+Thumbs.db
+desktop.ini
+.DS_Store
